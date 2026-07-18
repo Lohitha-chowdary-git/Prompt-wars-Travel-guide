@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misty Paths | South Indian Monsoon Healing Journey</title>
+    <meta name="description" content="An interactive, ultra-personalized 21-day travel itinerary across South India designed for burnout healing, aesthetic photography, and local hidden gems.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind or custom styling? Guidelines state: Use Vanilla CSS. We will load custom stylesheet styles.css -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <!-- Rain Overlay Background -->
+    <div class="rain-overlay" id="rainOverlay"></div>
+    <div class="mist-overlay"></div>
+
+    <!-- Header / Navbar -->
+    <header class="app-header">
+        <div class="logo">
+            <span class="logo-icon"><i data-lucide="compass"></i></span>
+            <span class="logo-text">Misty<span>Paths</span></span>
+        </div>
+        <div class="soundscape-control">
+            <button id="rainToggle" class="btn-sound" title="Toggle Rain Soundscape">
+                <i data-lucide="volume-x" id="soundIcon"></i>
+                <span class="sound-text">Rain Ambient</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-tag">21-Day Healing Loop | Tirupati Start</div>
+            <h1 class="hero-title">Escape the Burnout, <br>Chasing the <span>Monsoon</span></h1>
+            <p class="hero-subtitle">
+                An elite, ultra-personalized AI Travel Guru guide covering Andhra Pradesh, Telangana, Karnataka, Kerala, and Tamil Nadu. Curated with Gen Z aesthetics, local secrets, and raw nature.
+            </p>
+            <div class="hero-badges">
+                <span class="badge"><i data-lucide="map-pin"></i> 5 States</span>
+                <span class="badge"><i data-lucide="indian-rupee"></i> ₹50K Budget</span>
+                <span class="badge"><i data-lucide="cloud-rain"></i> Rain Heavy</span>
+                <span class="badge"><i data-lucide="sparkles"></i> 21 Days</span>
+            </div>
+            <a href="#itinerary" class="cta-btn">Begin the Journey <i data-lucide="arrow-down"></i></a>
+        </section>
+
+        <!-- Route Overview Section -->
+        <section class="route-section section-padding">
+            <div class="section-header">
+                <h2 class="section-title">The Logistical Loop</h2>
+                <p class="section-desc">Highly optimized state-by-state sequence to eliminate backtracking and waste.</p>
+            </div>
+            
+            <div class="route-map-container">
+                <div class="route-step active" data-state="AP">
+                    <div class="step-num">01</div>
+                    <div class="step-details">
+                        <h3>Andhra Pradesh</h3>
+                        <p>Tirupati & Talakona</p>
+                    </div>
+                </div>
+                <div class="route-line"></div>
+                <div class="route-step" data-state="TS">
+                    <div class="step-num">02</div>
+                    <div class="step-details">
+                        <h3>Telangana</h3>
+                        <p>Hyderabad Heritage</p>
+                    </div>
+                </div>
+                <div class="route-line"></div>
+                <div class="route-step" data-state="KA">
+                    <div class="step-num">03</div>
+                    <div class="step-details">
+                        <h3>Karnataka</h3>
+                        <p>Hampi, Bengaluru, Mysore & Coorg</p>
+                    </div>
+                </div>
+                <div class="route-line"></div>
+                <div class="route-step" data-state="KL">
+                    <div class="step-num">04</div>
+                    <div class="step-details">
+                        <h3>Kerala</h3>
+                        <p>Wayanad, Kochi, Munnar & Varkala</p>
+                    </div>
+                </div>
+                <div class="route-line"></div>
+                <div class="route-step" data-state="TN">
+                    <div class="step-num">05</div>
+                    <div class="step-details">
+                        <h3>Tamil Nadu</h3>
+                        <p>Madurai, Kodaikanal & Pondicherry</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Itinerary Section -->
+        <section id="itinerary" class="itinerary-section section-padding">
+            <div class="section-header">
+                <h2 class="section-title">The Last-Minute Sketch</h2>
+                <p class="section-desc">Explore your rapid-fire, day-by-day plan. Filter by state or specific vibe.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <span class="filter-label">Filter State:</span>
+                    <div class="filter-buttons" id="stateFilters">
+                        <button class="filter-btn active" data-filter="all">All States</button>
+                        <button class="filter-btn" data-filter="AP">Andhra Pradesh</button>
+                        <button class="filter-btn" data-filter="TS">Telangana</button>
+                        <button class="filter-btn" data-filter="KA">Karnataka</button>
+                        <button class="filter-btn" data-filter="KL">Kerala</button>
+                        <button class="filter-btn" data-filter="TN">Tamil Nadu</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Filter Vibe:</span>
+                    <div class="filter-buttons" id="vibeFilters">
+                        <button class="filter-btn active" data-filter="all">All Vibes</button>
+                        <button class="filter-btn" data-filter="Spiritual">Spiritual</button>
+                        <button class="filter-btn" data-filter="Adventure">Adventure</button>
+                        <button class="filter-btn" data-filter="Rainy Peace">Rainy Peace</button>
+                        <button class="filter-btn" data-filter="Cultural">Cultural</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Itinerary Grid -->
+            <div class="itinerary-grid" id="itineraryGrid">
+                <!-- Day Cards will be dynamically injected here via JS -->
+            </div>
+        </section>
+
+        <!-- Interactive Budget Allocator -->
+        <section class="budget-section section-padding">
+            <div class="section-header">
+                <h2 class="section-title">Interactive Budget Allocation</h2>
+                <p class="section-desc">Scale your budget dynamically to see how your funds distribute across categories.</p>
+            </div>
+
+            <div class="budget-container">
+                <div class="budget-input-card">
+                    <label for="budgetSlider">Total Budget: <span id="budgetValue">₹50,000</span></label>
+                    <input type="range" id="budgetSlider" min="30000" max="100000" step="5000" value="50000" class="slider">
+                    <div class="slider-labels">
+                        <span>₹30K</span>
+                        <span>₹50K (Recommended)</span>
+                        <span>₹100K</span>
+                    </div>
+                </div>
+
+                <div class="budget-visualization">
+                    <div class="budget-bar-group">
+                        <div class="budget-bar-header">
+                            <span><i data-lucide="train"></i> Transport (19%)</span>
+                            <span class="bar-value" id="val-transport">₹9,500</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-transport" style="width: 19%"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-bar-group">
+                        <div class="budget-bar-header">
+                            <span><i data-lucide="hotel"></i> Stays (30%)</span>
+                            <span class="bar-value" id="val-stays">₹15,000</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-stays" style="width: 30%"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-bar-group">
+                        <div class="budget-bar-header">
+                            <span><i data-lucide="utensils-crosscuts"></i> Food (27%)</span>
+                            <span class="bar-value" id="val-food">₹13,500</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-food" style="width: 27%"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-bar-group">
+                        <div class="budget-bar-header">
+                            <span><i data-lucide="ticket"></i> Activities (12%)</span>
+                            <span class="bar-value" id="val-activities">₹6,000</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-activities" style="width: 12%"></div>
+                        </div>
+                    </div>
+
+                    <div class="budget-bar-group">
+                        <div class="budget-bar-header">
+                            <span><i data-lucide="shield-alert"></i> Emergency Buffer (12%)</span>
+                            <span class="bar-value" id="val-buffer">₹6,000</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-buffer" style="width: 12%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packing Checklist Section -->
+        <section class="packing-section section-padding">
+            <div class="section-header">
+                <h2 class="section-title">Ultra-Detailed Packing List</h2>
+                <p class="section-desc">Interactive checklist saved to your browser local storage. Pack like a pro.</p>
+            </div>
+
+            <div class="packing-container">
+                <div class="packing-progress-container">
+                    <span class="progress-text">Packing Progress: <span id="packPercent">0%</span></span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="packProgressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="packing-columns">
+                    <!-- Column 1: Clothing -->
+                    <div class="packing-card">
+                        <h3><i data-lucide="shirt"></i> Clothing & Temple Wear</h3>
+                        <ul class="checklist" id="list-clothing">
+                            <!-- Items dynamically loaded from JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Column 2: Footwear & Gear -->
+                    <div class="packing-card">
+                        <h3><i data-lucide="footprints"></i> Footwear & Tech</h3>
+                        <ul class="checklist" id="list-gear">
+                            <!-- Items dynamically loaded from JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Care & Meds -->
+                    <div class="packing-card">
+                        <h3><i data-lucide="heart-pulse"></i> Personal Care & Meds</h3>
+                        <ul class="checklist" id="list-care">
+                            <!-- Items dynamically loaded from JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory of the Trip Section -->
+        <section class="memory-section section-padding">
+            <div class="memory-card">
+                <div class="memory-glow"></div>
+                <div class="memory-badge"><i data-lucide="heart"></i> Memory of the Trip</div>
+                <p class="memory-text">
+                    "Standing on the edge of the Varkala cliff in a soft monsoon drizzle, you will watch the dark Arabian Sea swell and crash violently against the ancient black clay cliffs below. As the sound of the ocean completely drowns out the noise in your head, the warm, comforting scent of fresh filter coffee from a nearby shack will wrap around you like a quiet hug. In that single, suspended second, the heavy weight of burnout will slide off your shoulders, replaced by the profound, healing realization that you are finally, beautifully free."
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Designed with ❤️ for elite travelers chasing peace.</p>
+        <p class="footer-meta">Misty Paths Travel Guide &copy; 2026</p>
+    </footer>
+
+    <!-- App Logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
